@@ -2,8 +2,8 @@
 
 ## Remote Reference
 
-- Remote repository: <https://github.com/Virgileboat/lerobot-humanoid-design>
-- Default branch: <https://github.com/Virgileboat/lerobot-humanoid-design/tree/main>
+- Remote repository: <https://github.com/huggingface/lerobot-humanoid-design>
+- Default branch: <https://github.com/huggingface/lerobot-humanoid-design/tree/main>
 - Current tracked upstream branch: `origin/main`
 
 ## Full Project Context
@@ -23,7 +23,7 @@ Any change here should preserve compatibility with the other four repositories.
 Develop and validate mechanical/control design choices before hardware commits:
 
 - baseline URDF maintenance
-- hip/upper-body co-design experiments
+- hip co-design experiments
 - OCP-based feasibility scoring
 
 ## Key Interfaces
@@ -39,7 +39,6 @@ Develop and validate mechanical/control design choices before hardware commits:
 
 - `urdf/`: robot definitions and loaders
 - `codesign/hip/`: hip optimization loop and vector evaluation
-- `codesign/upper_body/`: upper-body evaluators/optimizers
 - `experiments/`: experiment scripts and param variants
 - `docs/lerobot_humanoid_design_notes.pdf`: methodology and assumptions
 

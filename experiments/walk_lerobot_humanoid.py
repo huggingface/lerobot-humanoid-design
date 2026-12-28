@@ -7,7 +7,7 @@ import sobec
 import sobec.walk_without_think.plotter
 
 from experiments.V0_walk_param import WalkV0Params
-from urdf.humanoids_loader import loadBipedalPlateform
+from urdf.humanoids_loader import loadBipedalPlatform
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "outputs", "walk_lerobot_humanoid")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -15,7 +15,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 def main():
     walk_params = WalkV0Params()
-    robot = loadBipedalPlateform()
+    robot = loadBipedalPlatform()
 
     assert len(walk_params.stateImportance) == robot.model.nv * 2
     assert len(walk_params.stateTerminalImportance) == robot.model.nv * 2

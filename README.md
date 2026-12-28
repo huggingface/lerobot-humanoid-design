@@ -16,33 +16,30 @@ This repository currently focuses on the first milestone of that roadmap:
 
 ## Scope
 
-- URDF assets for baseline lower-body and upper-body studies.
+- URDF assets for baseline lower-body (`humanoid_v0`) studies.
 - Hip co-design optimization loop (CMA-ES + OCP evaluation).
 - Experiment scripts for walking, side-walking, and hip-axis sensitivity.
-- Upper-body co-design tooling and evaluators.
 
 ## Current Status
 
 - `humanoid_v0` baseline model is available and used in optimization/experiments.
 - First hip co-design pipeline is operational.
-- Bipedal-platform simulation studies are operational.
-- Upper-body optimization is still WIP.
+- Bipedal-platform simulation studies are operational (using the canonical `bipedal_platform_no_arms` URDF from `lerobot-humanoid-model`).
 
 ## Co-Design Methodology
 
 The project uses an iterative mechanical/control co-design loop:
 
 1. Define a baseline robot model with explicit hardware assumptions (`humanoid_v0` mass, inertia, actuator limits, geometry).
-2. Choose a parametric design space for the subsystem under study (for example hip axis orientations, upper-body joint placements).
+2. Choose a parametric design space for the subsystem under study (for example hip axis orientations).
 3. Define benchmark tasks that represent the expected use cases.
 4. Evaluate each design candidate by solving task-level problems:
    - Hip: locomotion OCPs (forward walk + side walk) solved with Sobec/Crocoddyl.
-   - Upper body: closed-loop constrained IK + local refinement along motion trajectories under force/manipulability objectives.
 5. Aggregate task costs into a scalar design objective (for hip: `0.66 * J_walk + 0.33 * J_side`).
 6. Run an outer optimization loop (CMA-ES), keep best vectors, and feed results back to CAD/URDF updates.
 7. Repeat the cycle as assumptions and constraints are refined.
 
-This repository captures the first implemented iteration of this methodology (hip completed, upper body ongoing).
+This repository captures the lower-body hip co-design iteration of this methodology.
 
 ## Why OCP Helps Design Choices
 
@@ -66,18 +63,10 @@ For each candidate geometry:
 In practice, when one solve takes only a few seconds, we can evaluate many candidates in a CMA-ES loop.
 This turns "can this design move?" into a quantitative score that is fast enough for iterative mechanical co-design.
 
-## Upper-Body Co-Design Status (WIP)
-
-- The tooling supports evaluation of shoulder and elbow-related design vectors (`codesign/upper_body`).
-- In practice, elbow-focused axis optimization currently gives usable behavior.
-- Shoulder optimization is currently not reliably convergent, so upper-body results are considered exploratory.
-- The current structure is intentional for development: it allows cost-function tuning and debugging separately from geometric modeling changes.
-
 ## Repository Layout
 
-- `urdf/`: robot models and loading utilities.
+- `urdf/`: baseline robot definitions (`humanoid_v0`) and loading utilities.
 - `codesign/hip/`: hip optimization and vector evaluation scripts.
-- `codesign/upper_body/`: upper-body evaluators and optimization scripts.
 - `experiments/`: standalone experiment scripts and experiment-local parameter variants.
 - `docs/`: technical notes and project documentation.
 
